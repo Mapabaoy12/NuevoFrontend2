@@ -5,6 +5,7 @@ import { InputField } from "./InputField";
 import { RememberMeCheckbox } from "./RememberMeCheckbox";
 import { ForgotPasswordLink } from "./ForgotPasswordLink";
 import { useUser } from "../../context/UserContext";
+import { useModal } from "../modals/ModalContext";
 import { esAdmin } from "../../data/Usuario";
 
 interface LoginFormData {
@@ -19,6 +20,7 @@ export const LoginForm = () => {
     });
     const navigate = useNavigate();
     const { login } = useUser();
+    const { showAlert } = useModal();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData({
@@ -33,13 +35,21 @@ export const LoginForm = () => {
         const success = await login(formData.email, formData.password);
         
         if (success) {
-            alert("Sesión iniciada exitosamente");
+            showAlert(
+                "Sesión iniciada exitosamente",
+                "¡Bienvenido!",
+                "success"
+            );
             if (esAdmin(formData.email)) {
                 navigate("/admin");
             }else{ navigate("/account");} 
 
         } else {
-            alert("Email no encontrado o credenciales inválidas. Por favor, regístrate.");
+            showAlert(
+                "Email no encontrado o credenciales inválidas. Por favor, regístrate.",
+                "Error de autenticación",
+                "error"
+            );
             navigate("/registro");
         }
     };

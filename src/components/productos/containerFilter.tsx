@@ -4,12 +4,12 @@ import { FilterSection } from "../filters/FilterSection"
 import { useFilters } from "../../context/FilterContext"
 
 const formasDisponibles = ['Circulares', 'Cuadrada'];
-const tamaniosDisponibles = ['Grande', 'Pequenia'];
+const tamañosDisponibles = ['Grande', 'Pequeña'];
 
 export const ContainerFilter = () => {
-    const { filters, toggleForma, toggleTamanio, clearFilters } = useFilters();
+    const { filters, toggleForma, toggleTamaño, clearFilters } = useFilters();
     
-    const hasActiveFilters = filters.formas.length > 0 || filters.tamanios.length > 0;
+    const hasActiveFilters = filters.formas.length > 0 || filters.tamaños.length > 0;
 
     return (
         <div className="p-5 border border-slate-200 rounded-lg h-fit col-span-2 lg:col-span-1">
@@ -44,14 +44,14 @@ export const ContainerFilter = () => {
 
                 <Separator />
 
-                {/* Filtro por Tamanio */}
-                <FilterSection title="Tamanio">
-                    {tamaniosDisponibles.map(tamanio => (
+                {/* Filtro por Tamaño */}
+                <FilterSection title="Tamaño">
+                    {tamañosDisponibles.map(tamaño => (
                         <FilterCheckbox
-                            key={tamanio}
-                            label={tamanio}
-                            checked={filters.tamanios.includes(tamanio)}
-                            onChange={() => toggleTamanio(tamanio)}
+                            key={tamaño}
+                            label={tamaño}
+                            checked={filters.tamaños.includes(tamaño)}
+                            onChange={() => toggleTamaño(tamaño)}
                         />
                     ))}
                 </FilterSection>

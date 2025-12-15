@@ -10,16 +10,16 @@ export const ProductList = () => {
     const [editingProduct, setEditingProduct] = useState<Producto | undefined>(undefined);
     const [searchTerm, setSearchTerm] = useState('');
     const [filterForma, setFilterForma] = useState<string>('todas');
-    const [filterTamanio, setFilterTamanio] = useState<string>('todos');
+    const [filterTamaño, setFilterTamaño] = useState<string>('todos');
 
     // Filtrar productos
     const productosFiltrados = productos.filter(producto => {
         const matchesSearch = producto.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
                             producto.descripcion.toLowerCase().includes(searchTerm.toLowerCase());
         const matchesForma = filterForma === 'todas' || producto.forma === filterForma;
-        const matchesTamanio = filterTamanio === 'todos' || producto.tamanio === filterTamanio;
+        const matchesTamaño = filterTamaño === 'todos' || producto.tamaño === filterTamaño;
         
-        return matchesSearch && matchesForma && matchesTamanio;
+        return matchesSearch && matchesForma && matchesTamaño;
     });
 
     const handleAddProduct = () => {
@@ -88,16 +88,16 @@ export const ProductList = () => {
 
                     <div className="flex-1">
                         <label className="block text-sm font-medium text-gray-700 mb-1">
-                            Tamanio
+                            Tamaño
                         </label>
                         <select
-                            value={filterTamanio}
-                            onChange={(e) => setFilterTamanio(e.target.value)}
+                            value={filterTamaño}
+                            onChange={(e) => setFilterTamaño(e.target.value)}
                             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
                         >
                             <option value="todos">Todos</option>
                             <option value="Grande">Grande</option>
-                            <option value="Pequenia">Pequenia</option>
+                            <option value="Pequeña">Pequeña</option>
                         </select>
                     </div>
                 </div>

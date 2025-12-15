@@ -4,14 +4,14 @@ import type { Producto } from '../data/productos';
 // Tipos de filtros disponibles
 export interface Filters {
     formas: string[];
-    tamanios: string[];
+    tamaños: string[];
 }
 
 // Tipo del contexto
 interface FilterContextType {
     filters: Filters;
     toggleForma: (forma: string) => void;
-    toggleTamanio: (tamanio: string) => void;
+    toggleTamaño: (tamaño: string) => void;
     clearFilters: () => void;
     applyFilters: (productos: Producto[]) => Producto[];
 }
@@ -19,7 +19,7 @@ interface FilterContextType {
 // Estado inicial de filtros
 const initialFilters: Filters = {
     formas: [],
-    tamanios: [],
+    tamaños: [],
 };
 
 // Crear el contexto
@@ -39,13 +39,13 @@ export const FilterProvider = ({ children }: { children: ReactNode }) => {
         }));
     };
 
-    // Toggle tamanio (agregar/quitar)
-    const toggleTamanio = (tamanio: string) => {
+    // Toggle tamaño (agregar/quitar)
+    const toggleTamaño = (tamaño: string) => {
         setFilters(prev => ({
             ...prev,
-            tamanios: prev.tamanios.includes(tamanio)
-                ? prev.tamanios.filter(t => t !== tamanio)
-                : [...prev.tamanios, tamanio]
+            tamaños: prev.tamaños.includes(tamaño)
+                ? prev.tamaños.filter(t => t !== tamaño)
+                : [...prev.tamaños, tamaño]
         }));
     };
 
@@ -60,12 +60,16 @@ export const FilterProvider = ({ children }: { children: ReactNode }) => {
 
         // Filtrar por forma
         if (filters.formas.length > 0) {
-            filtered = filtered.filter(p => filters.formas.includes(p.forma));
+            filtered = filtered.filter(p => 
+                filters.formas.some(f => f.toLowerCase() === p.forma.toLowerCase())
+            );
         }
 
-        // Filtrar por tamanio
-        if (filters.tamanios.length > 0) {
-            filtered = filtered.filter(p => filters.tamanios.includes(p.tamanio));
+        // Filtrar por tamaño
+        if (filters.tamaños.length > 0) {
+            filtered = filtered.filter(p => 
+                filters.tamaños.some(t => t.toLowerCase() === p.tamaño.toLowerCase())
+            );
         }
 
         return filtered;
@@ -76,7 +80,7 @@ export const FilterProvider = ({ children }: { children: ReactNode }) => {
             value={{
                 filters,
                 toggleForma,
-                toggleTamanio,
+                toggleTamaño,
                 clearFilters,
                 applyFilters,
             }}

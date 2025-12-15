@@ -20,7 +20,7 @@ export const ActiveBenefits = ({ user }: ActiveBenefitsProps) => {
                 {user.esMayorDe50 && (
                     <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
                         <p className="text-rose-800 font-medium">50% de descuento en todos los productos</p>
-                        <p className="text-rose-600 text-sm">Por ser mayor de 50 anios</p>
+                        <p className="text-rose-600 text-sm">Por ser mayor de 50 años</p>
                     </div>
                 )}
                 
@@ -33,14 +33,14 @@ export const ActiveBenefits = ({ user }: ActiveBenefitsProps) => {
                 
                 {user.tortaGratisCumpleanosDisponible && !user.tortaGratisCumpleanosUsada && (
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                        <p className="text-blue-800 font-medium">Torta gratis en tu cumpleanios</p>
+                        <p className="text-blue-800 font-medium">Torta gratis en tu cumpleaños</p>
                         <p className="text-blue-600 text-sm">Beneficio Duoc UC (un solo uso)</p>
                     </div>
                 )}
                 
                 {user.tortaGratisCumpleanosUsada && (
                     <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
-                        <p className="text-gray-600 font-medium">Torta de cumpleanios</p>
+                        <p className="text-gray-600 font-medium">Torta de cumpleaños</p>
                         <p className="text-gray-500 text-sm">Beneficio utilizado en {user.añoTortaGratisCumpleanos}</p>
                     </div>
                 )}

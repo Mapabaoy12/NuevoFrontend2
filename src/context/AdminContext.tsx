@@ -46,7 +46,7 @@ export const AdminProvider = ({ children }: { children: ReactNode }) => {
         titulo: productoBackend.titulo,
         imagen: productoBackend.imagen,
         forma: productoBackend.forma,
-        tamanio: productoBackend.tamanio,
+        tamaño: productoBackend.tamanio || productoBackend.tamaño, 
         precio: productoBackend.precio,
         descripcion: productoBackend.descripcion,
         stock: productoBackend.stock
@@ -78,7 +78,7 @@ export const AdminProvider = ({ children }: { children: ReactNode }) => {
             titulo: item.titulo,
             imagen: item.imagen,
             forma: item.forma,
-            tamanio: item.tamanio,
+            tamaño: item.tamaño,
             precio: item.precioUnitario,
             descripcion: item.descripcion || '',
             stock: 0,
@@ -163,7 +163,7 @@ export const AdminProvider = ({ children }: { children: ReactNode }) => {
                 titulo: nuevoProducto.titulo,
                 imagen: nuevoProducto.imagen,
                 forma: nuevoProducto.forma,
-                tamanio: nuevoProducto.tamanio,
+                tamanio: nuevoProducto.tamaño, 
                 precio: nuevoProducto.precio,
                 descripcion: nuevoProducto.descripcion,
                 stock: nuevoProducto.stock
@@ -184,7 +184,14 @@ export const AdminProvider = ({ children }: { children: ReactNode }) => {
 
     const actualizarProducto = async (id: number, productoActualizado: Partial<Producto>) => {
         try {
-            const productoActualizadoBackend = await productosAPI.actualizar(id, productoActualizado);
+            // Convertir tamaño del frontend a tamanio del backend
+            const productoParaBackend: any = { ...productoActualizado };
+            if (productoActualizado.tamaño) {
+                productoParaBackend.tamanio = productoActualizado.tamaño;
+                delete productoParaBackend.tamaño;
+            }
+            
+            const productoActualizadoBackend = await productosAPI.actualizar(id, productoParaBackend);
             setProductos(productos.map(p => 
                 p.id === id ? convertirProducto(productoActualizadoBackend) : p
             ));

@@ -74,7 +74,7 @@ export const PedidoItem = ({ pedido }: PedidoItemProps) => {
                                     {item.cantidad}x {item.titulo}
                                 </span>
                                 <p className="text-xs text-gray-500">
-                                    {item.forma} - {item.tamanio}
+                                    {item.forma} - {item.tamaño}
                                 </p>
                             </div>
                             <span className="font-medium">{formatPrice(item.subtotal)}</span>

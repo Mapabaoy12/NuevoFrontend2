@@ -61,7 +61,7 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
-    const login = async (email: string, password: string): Promise<boolean> => {
+    const login = async (email: string, _password: string): Promise<boolean> => {
         try {
             setLoading(true);
             setError(null);

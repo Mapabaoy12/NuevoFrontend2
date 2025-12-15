@@ -37,7 +37,7 @@ export const ProductItem = ({ producto, onEdit, onDelete }: ProductItemProps) =>
                             {producto.forma}
                         </span>
                         <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
-                            {producto.tamanio}
+                            {producto.tamaño}
                         </span>
                         <span className="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded">
                             Stock: {producto.stock || 0}

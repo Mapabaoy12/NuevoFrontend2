@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useAdmin } from '../../../context/AdminContext';
+import { useModal } from '../../modals/ModalContext';
 import { UserItem } from './UserItem';
 import { UserForm } from './UserForm';
 import type { Usuario } from '../../../data/Usuario';
 
 export const UserList = () => {
     const { usuarios, actualizarUsuario, eliminarUsuario } = useAdmin();
+    const { showAlert } = useModal();
     const [showForm, setShowForm] = useState(false);
     const [editingUser, setEditingUser] = useState<Usuario | undefined>(undefined);
     const [searchTerm, setSearchTerm] = useState('');
@@ -36,7 +38,11 @@ export const UserList = () => {
         if (editingUser) {
             actualizarUsuario(usuario.email, usuario);
         } else {
-            alert('Los usuarios deben registrarse desde la pagina de registro');
+            showAlert(
+                'Los usuarios deben registrarse desde la página de registro',
+                'Información',
+                'info'
+            );
             return;
         }
         setShowForm(false);

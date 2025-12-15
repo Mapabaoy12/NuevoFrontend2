@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { HiShoppingBag, HiHeart, HiUser, HiCog } from "react-icons/hi";
+import { HiShoppingBag } from "react-icons/hi";
 
 export const QuickAccessCards = () => {
     const cards = [

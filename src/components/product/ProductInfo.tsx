@@ -26,8 +26,8 @@ export const ProductInfo = ({ producto }: ProductInfoProps) => {
                     <p className="text-black font-medium">{producto.forma}</p>
                 </div>
                 <div>
-                    <h3 className="font-semibold text-sm text-gray-600 mb-1">Tamanio</h3>
-                    <p className="text-black font-medium">{producto.tamanio}</p>
+                    <h3 className="font-semibold text-sm text-gray-600 mb-1">Tamaño</h3>
+                    <p className="text-black font-medium">{producto.tamaño}</p>
                 </div>
             </div>
 

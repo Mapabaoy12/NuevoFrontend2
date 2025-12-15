@@ -14,7 +14,7 @@ export const ProductForm = ({ producto, onSubmit, onCancel }: ProductFormProps) 
         precio: 0,
         imagen: '',
         forma: 'Circulares',
-        tamanio: 'Grande',
+        tamaño: 'Grande',
         stock: 0,
     });
 
@@ -26,7 +26,7 @@ export const ProductForm = ({ producto, onSubmit, onCancel }: ProductFormProps) 
                 precio: producto.precio,
                 imagen: producto.imagen,
                 forma: producto.forma,
-                tamanio: producto.tamanio,
+                tamaño: producto.tamaño,
                 stock: producto.stock || 0,
             });
         }
@@ -142,17 +142,17 @@ export const ProductForm = ({ producto, onSubmit, onCancel }: ProductFormProps) 
 
                             <div>
                                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                                    Tamanio *
+                                    Tamaño *
                                 </label>
                                 <select
-                                    name="tamanio"
-                                    value={formData.tamanio}
+                                    name="tamaño"
+                                    value={formData.tamaño}
                                     onChange={handleChange}
                                     required
                                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent"
                                 >
                                     <option value="Grande">Grande</option>
-                                    <option value="Pequenia">Pequeña</option>
+                                    <option value="Pequeña">Pequeña</option>
                                 </select>
                             </div>
                         </div>

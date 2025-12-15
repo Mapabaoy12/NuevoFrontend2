@@ -8,7 +8,7 @@ export const PastelesPage = () => {
     const { applyFilters, filters } = useFilters();
     
     const filteredProducts = applyFilters(productos);
-    const hasActiveFilters = filters.formas.length > 0 || filters.tamanios.length > 0;
+    const hasActiveFilters = filters.formas.length > 0 || filters.tamaños.length > 0;
 
     return (
         <>
@@ -16,7 +16,7 @@ export const PastelesPage = () => {
             
             {error && (
                 <div className="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded mb-4">
-                    <p className="font-medium">⚠️ {error}</p>
+                    <p className="font-medium">{error}</p>
                     <p className="text-sm mt-1">Mostrando productos locales. Intenta recargar la página.</p>
                 </div>
             )}

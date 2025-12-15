@@ -1,15 +1,18 @@
 
 import { NavLink } from "react-router-dom";
 import { navbarLinks } from "../../constants/links";
-import { HiOutlineSearch } from "react-icons/hi";
 import { Link } from "react-router-dom";
 import { FaBarsStaggered } from "react-icons/fa6";
+import { HiLogout } from "react-icons/hi";
 import { Logo } from "./Logo";
 import { CgMenuCake } from 'react-icons/cg';
 import { useCart } from "../../context/CartContext";
+import { useUser } from "../../context/UserContext";
+import { esAdmin } from "../../data/Usuario";
 
 export const NavBar = () =>{
     const { cart } = useCart();
+    const { user, logout } = useUser();
     return ( 
     <header className='bg-yellow-600 text-black py-4 flex items-center justify-between px-5 border-b border-slate-200 lg:px-12'>
         {/*Logo*/}
@@ -28,6 +31,14 @@ export const NavBar = () =>{
                     </NavLink>
                 ))
             }
+            {user && esAdmin(user.email) && (
+                <NavLink
+                    to="/admin"
+                    className={({isActive}) => `${isActive ? 'text-white underline' : ''} transition-all duration-300 font-medium hover:text-rose-300 hover:underline`}
+                >
+                    Panel Admin
+                </NavLink>
+            )}
         </nav>
 
         <div className="flex gap-5 items-center">
@@ -47,6 +58,16 @@ export const NavBar = () =>{
                 )}
                 <CgMenuCake size={25}/>
             </Link>
+            {user && (
+                <button
+                    onClick={logout}
+                    className="flex items-center gap-2 px-3 py-2 text-black hover:text-white hover:bg-rose-500 rounded-lg transition-all duration-300"
+                    title="Cerrar sesión"
+                >
+                    <HiLogout size={20} />
+                    <span className="hidden lg:inline">Cerrar Sesión</span>
+                </button>
+            )}
         </div>
 
         <button className="md:hidden">

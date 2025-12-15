@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Usuario } from '../../../data/Usuario';
+import { esAdmin } from '../../../data/Usuario';
 
 interface UserItemProps {
     usuario: Usuario;
@@ -9,6 +10,7 @@ interface UserItemProps {
 
 export const UserItem = ({ usuario, onEdit, onDelete }: UserItemProps) => {
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+    const isProtectedUser = esAdmin(usuario.email);
 
     const handleDelete = () => {
         onDelete(usuario.email);
@@ -62,11 +64,23 @@ export const UserItem = ({ usuario, onEdit, onDelete }: UserItemProps) => {
                 </button>
                 <button
                     onClick={() => setShowDeleteConfirm(true)}
-                    className="px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition-colors"
+                    disabled={isProtectedUser}
+                    className={`px-3 py-1 text-white text-sm rounded transition-colors ${
+                        isProtectedUser 
+                            ? 'bg-gray-400 cursor-not-allowed opacity-50' 
+                            : 'bg-red-500 hover:bg-red-600'
+                    }`}
+                    title={isProtectedUser ? 'Este usuario no puede ser eliminado' : ''}
                 >
                     Eliminar
                 </button>
             </div>
+
+            {isProtectedUser && (
+                <div className="mt-2 text-xs text-amber-600 bg-amber-50 px-3 py-2 rounded border border-amber-200">
+                     Usuario administrador protegido - No se puede eliminar
+                </div>
+            )}
 
             {showDeleteConfirm && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">

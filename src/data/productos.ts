@@ -3,7 +3,7 @@ export interface Producto {
     titulo: string;
     imagen: string;
     forma: string; // "Circulares" o "Cuadrada"
-    tamanio: string; // "Grande" o "Pequenia"
+    tamaño: string; // "Grande" o "Pequeña"
     precio: number;
     descripcion: string;
     stock?: number;
@@ -17,7 +17,7 @@ export const productos: Producto[] = [
         titulo: "Torta Chocolate Especial",
         imagen: "./img/circulares/tortacircular1.webp",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 10000,
         descripcion: "Deliciosa torta de chocolate con cobertura cremosa y decoración elegante",
         stock: 15
@@ -27,7 +27,7 @@ export const productos: Producto[] = [
         titulo: "Torta Celebración",
         imagen: "/img/circulares/tortacircular2.gif",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 7500,
         descripcion: "Torta perfecta para celebraciones especiales con decoración colorida",
         stock: 12
@@ -37,7 +37,7 @@ export const productos: Producto[] = [
         titulo: "Torta Vainilla Premium",
         imagen: "/img/circulares/tortacircular3.jpg",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 7500,
         descripcion: "Suave torta de vainilla con frosting cremoso y frutas frescas",
         stock: 8
@@ -47,7 +47,7 @@ export const productos: Producto[] = [
         titulo: "Torta Red Velvet",
         imagen: "/img/circulares/tortacircular4.webp",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 11990,
         descripcion: "Clásica torta red velvet con queso crema y acabado aterciopelado",
         stock: 6
@@ -57,7 +57,7 @@ export const productos: Producto[] = [
         titulo: "Torta Frutas Tropicales",
         imagen: "/img/circulares/tortacircular5.jpg",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 10000,
         descripcion: "Refrescante torta con frutas tropicales y crema chantilly",
         stock: 10
@@ -67,7 +67,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Chocolate",
         imagen: "/img/circulares/tortacircularpeque1.jpeg",
         forma: "Circulares",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 5000,
         descripcion: "Pequeña torta de chocolate ideal para ocasiones íntimas",
         stock: 20
@@ -77,7 +77,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Vainilla",
         imagen: "/img/circulares/tortacircularpeque3.webp",
         forma: "Circulares",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 3490,
         descripcion: "Delicada mini torta de vainilla con decoración sencilla",
         stock: 25
@@ -87,7 +87,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Fresa",
         imagen: "/img/circulares/tortacircularpeque5.webp",
         forma: "Circulares",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 4990,
         descripcion: "Mini torta con sabor a fresa y cobertura rosada",
         stock: 18
@@ -97,7 +97,7 @@ export const productos: Producto[] = [
         titulo: "Torta Cuadrada Chocolate",
         imagen: "/img/cuadradas/tortacuadrada1.jpg",
         forma: "Cuadrada",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 9990,
         descripcion: "Elegante torta cuadrada de chocolate con ganache brillante",
         stock: 7
@@ -107,7 +107,7 @@ export const productos: Producto[] = [
         titulo: "Torta Cuadrada Caramelo",
         imagen: "/img/cuadradas/tortacuadrada2.jpg",
         forma: "Cuadrada",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 8990,
         descripcion: "Torta cuadrada con delicioso sabor a caramelo y nueces",
         stock: 5
@@ -117,7 +117,7 @@ export const productos: Producto[] = [
         titulo: "Torta Cuadrada Limón",
         imagen: "/img/cuadradas/tortacuadrada3.jpg",
         forma: "Cuadrada",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 8500,
         descripcion: "Refrescante torta cuadrada de limón con merengue",
         stock: 12
@@ -127,7 +127,7 @@ export const productos: Producto[] = [
         titulo: "Torta Especial Navideña",
         imagen: "/img/cuadradas/tortacuadrada4.jpg",
         forma: "Cuadrada",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 12990,
         descripcion: "Torta especial para celebraciones navideñas con decoración festiva",
         stock: 8
@@ -137,7 +137,7 @@ export const productos: Producto[] = [
         titulo: "Torta Cumpleaños Infantil",
         imagen: "/img/cuadradas/tortacuadrada5.jpg",
         forma: "Cuadrada",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 9990,
         descripcion: "Torta colorida perfecta para cumpleaños infantiles",
         stock: 10
@@ -147,7 +147,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Cuadrada Chocolate",
         imagen: "/img/cuadradas/tortacuadradapeque1.jpg",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 4990,
         descripcion: "Pequeña torta cuadrada de chocolate para ocasiones especiales",
         stock: 15
@@ -157,7 +157,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Cuadrada Vainilla",
         imagen: "/img/cuadradas/tortacuadradapeque2.jpg",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 4490,
         descripcion: "Mini torta cuadrada de vainilla con decoración elegante",
         stock: 20
@@ -167,7 +167,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Cuadrada Fresa",
         imagen: "/img/cuadradas/tortacuadradapeque3.webp",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 4990,
         descripcion: "Deliciosa mini torta cuadrada con sabor a fresa",
         stock: 18
@@ -177,7 +177,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Cuadrada Caramelo",
         imagen: "/img/cuadradas/tortacuadradapeque4.jpg",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 5490,
         descripcion: "Mini torta cuadrada con irresistible sabor a caramelo",
         stock: 12
@@ -187,7 +187,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Cuadrada Especial",
         imagen: "/img/cuadradas/tortacuadradapeque5.jpg",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 5990,
         descripcion: "Mini torta cuadrada con decoración especial para eventos",
         stock: 10
@@ -197,7 +197,7 @@ export const productos: Producto[] = [
         titulo: "Mini Torta Cuadrada Premium",
         imagen: "/img/cuadradas/tortacuadradapeque6.png",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 6990,
         descripcion: "Mini torta cuadrada premium con ingredientes de alta calidad",
         stock: 8
@@ -212,7 +212,7 @@ export const pastelesRecientes = [
         titulo: "Mini Torta Cuadrada Fresa",
         imagen: "/img/cuadradas/tortacuadradapeque3.webp",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 4990,
         descripcion: "Deliciosa mini torta cuadrada con sabor a fresa",
         stock: 18
@@ -222,7 +222,7 @@ export const pastelesRecientes = [
         titulo: "Mini Torta Cuadrada Caramelo",
         imagen: "/img/cuadradas/tortacuadradapeque4.jpg",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 5490,
         descripcion: "Mini torta cuadrada con irresistible sabor a caramelo",
         stock: 12
@@ -232,7 +232,7 @@ export const pastelesRecientes = [
         titulo: "Mini Torta Cuadrada Especial",
         imagen: "/img/cuadradas/tortacuadradapeque5.jpg",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 5990,
         descripcion: "Mini torta cuadrada con decoración especial para eventos",
         stock: 10
@@ -242,7 +242,7 @@ export const pastelesRecientes = [
         titulo: "Mini Torta Cuadrada Premium",
         imagen: "/img/cuadradas/tortacuadradapeque6.png",
         forma: "Cuadrada",
-        tamanio: "Pequenia",
+        tamaño: "Pequeña",
         precio: 6990,
         descripcion: "Mini torta cuadrada premium con ingredientes de alta calidad",
         stock: 8
@@ -257,7 +257,7 @@ export const productosDestacados = [
         titulo: "Torta Chocolate Especial",
         imagen: "./img/circulares/tortacircular1.webp",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 10000,
         descripcion: "Deliciosa torta de chocolate con cobertura cremosa y decoración elegante",
         stock: 15
@@ -267,7 +267,7 @@ export const productosDestacados = [
         titulo: "Torta Celebración",
         imagen: "/img/circulares/tortacircular2.gif",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 7500,
         descripcion: "Torta perfecta para celebraciones especiales con decoración colorida",
         stock: 12
@@ -277,7 +277,7 @@ export const productosDestacados = [
         titulo: "Torta Vainilla Premium",
         imagen: "/img/circulares/tortacircular3.jpg",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 7500,
         descripcion: "Suave torta de vainilla con frosting cremoso y frutas frescas",
         stock: 8
@@ -287,13 +287,14 @@ export const productosDestacados = [
         titulo: "Torta Red Velvet",
         imagen: "/img/circulares/tortacircular4.webp",
         forma: "Circulares",
-        tamanio: "Grande",
+        tamaño: "Grande",
         precio: 11990,
         descripcion: "Clásica torta red velvet con queso crema y acabado aterciopelado",
         stock: 6
     }
 
 ]
+
 
 
 

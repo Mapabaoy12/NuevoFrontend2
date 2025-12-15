@@ -2,6 +2,7 @@ import { createContext, useContext, useReducer, useEffect, type ReactNode } from
 import type { CartState, CartAction, CartContextType } from '../interfaces/cartInterface';
 import type { Producto } from '../data/productos';
 import { pedidosAPI, type CrearPedidoRequest } from '../api/pedidos';
+import { productosAPI } from '../api/productos';
 import { useUser } from './UserContext';
 import { useProductos } from './ProductosContext';
 
@@ -48,14 +49,27 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
 
             let newItems;
             if (existingItemIndex > -1) {
-                // Si el producto ya existe, incrementar cantidad
+                // Si el producto ya existe, verificar stock antes de incrementar
+                const currentItem = state.items[existingItemIndex];
+                const newQuantity = currentItem.quantity + 1;
+                
+                // Validar contra stock disponible
+                if (action.payload.stock !== undefined && newQuantity > action.payload.stock) {
+                    console.warn(` No se puede agregar más. Stock disponible: ${action.payload.stock}`);
+                    return state; // No modificar el estado
+                }
+                
                 newItems = state.items.map((item, index) =>
                     index === existingItemIndex
-                        ? { ...item, quantity: item.quantity + 1 }
+                        ? { ...item, quantity: newQuantity, stock: action.payload.stock }
                         : item
                 );
             } else {
-                // Si es nuevo, agregarlo con cantidad 1
+                // Si es nuevo, verificar que haya stock
+                if (action.payload.stock !== undefined && action.payload.stock < 1) {
+                    console.warn('Producto sin stock disponible');
+                    return state;
+                }
                 newItems = [...state.items, { ...action.payload, quantity: 1 }];
             }
 
@@ -110,9 +124,17 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
             }
 
             // Actualizar la cantidad
-            const newItems = state.items.map(item =>
-                item.id === id ? { ...item, quantity } : item
-            );
+            const newItems = state.items.map(item => {
+                if (item.id === id) {
+                    // Validar contra stock disponible si existe
+                    if (item.stock !== undefined && quantity > item.stock) {
+                        console.warn(`Cantidad solicitada (${quantity}) excede el stock disponible (${item.stock})`);
+                        return { ...item, quantity: item.stock }; // Limitar al stock máximo
+                    }
+                    return { ...item, quantity };
+                }
+                return item;
+            });
 
             const subtotal = calculateSubtotal(newItems);
             const discount = calculateDiscount(subtotal, state.promoCode);
@@ -187,6 +209,85 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         }
     }, []);
 
+    // Verificar y actualizar stock del carrito periódicamente
+    useEffect(() => {
+        const verificarStockCarrito = async () => {
+            if (cart.items.length === 0) return;
+
+            try {
+                // Verificar stock actual de cada producto en el carrito
+                const verificaciones = cart.items.map(async (item) => {
+                    try {
+                        const productoActual = await productosAPI.obtenerPorId(item.id);
+                        return {
+                            id: item.id,
+                            stockActual: productoActual.stock,
+                            cantidadEnCarrito: item.quantity,
+                            stockAnterior: item.stock
+                        };
+                    } catch {
+                        return null;
+                    }
+                });
+
+                const resultados = await Promise.all(verificaciones);
+                
+                // Actualizar cantidades si el stock ha cambiado
+                resultados.forEach((resultado) => {
+                    if (!resultado) return;
+                    
+                    const { id, stockActual, cantidadEnCarrito, stockAnterior } = resultado;
+                    
+                    // Si el stock cambió, actualizar el item en el carrito
+                    if (stockActual !== stockAnterior) {
+                        const item = cart.items.find(i => i.id === id);
+                        if (item) {
+                            // Actualizar stock en el item
+                            const newItems = cart.items.map(i => 
+                                i.id === id ? { ...i, stock: stockActual } : i
+                            );
+                            
+                            // Si la cantidad en carrito excede el stock disponible, ajustar
+                            if (cantidadEnCarrito > stockActual) {
+                                console.warn(`Stock actualizado para "${item.titulo}". Ajustando cantidad de ${cantidadEnCarrito} a ${stockActual}`);
+                                dispatch({ 
+                                    type: 'UPDATE_QUANTITY', 
+                                    payload: { id, quantity: Math.max(0, stockActual) } 
+                                });
+                            } else {
+                                // Solo actualizar el stock sin cambiar cantidad
+                                const subtotal = calculateSubtotal(newItems);
+                                const discount = calculateDiscount(subtotal, cart.promoCode);
+                                const total = calculateTotal(subtotal, discount);
+                                
+                                dispatch({ 
+                                    type: 'LOAD_CART', 
+                                    payload: {
+                                        ...cart,
+                                        items: newItems,
+                                        subtotal,
+                                        discount,
+                                        total
+                                    }
+                                });
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error al verificar stock del carrito:', error);
+            }
+        };
+
+        // Verificar stock al cargar el carrito
+        verificarStockCarrito();
+
+        // Verificar stock cada 30 segundos si hay items en el carrito
+        const intervalo = setInterval(verificarStockCarrito, 30000);
+
+        return () => clearInterval(intervalo);
+    }, [cart.items.length]); // Solo re-ejecutar cuando cambie el número de items
+
     // Guardar el carrito en localStorage cada vez que cambie
     useEffect(() => {
         localStorage.setItem('cart', JSON.stringify(cart));
@@ -232,19 +333,79 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         dispatch({ type: 'CLEAR_CART' });
     };
 
-    // Nueva función: Confirmar pedido y enviarlo al backend
-    const confirmarPedido = async (): Promise<boolean> => {
+    // Confirmar pedido y enviarlo al backend
+    const confirmarPedido = async (): Promise<{ success: boolean; error?: string; productosProblematicos?: string[] }> => {
         if (!user) {
-            console.error(' Usuario no autenticado');
-            return false;
+            console.error('Usuario no autenticado');
+            return { success: false, error: 'Usuario no autenticado' };
         }
 
         if (cart.items.length === 0) {
-            console.error(' Carrito vacío');
-            return false;
+            console.error('Carrito vacío');
+            return { success: false, error: 'El carrito está vacío' };
         }
 
         try {
+            // Verificar stock actualizado de TODOS los productos ANTES de confirmar
+            console.log('Verificando stock actualizado antes de confirmar pedido...');
+            
+            const verificacionesStock = await Promise.all(
+                cart.items.map(async (item) => {
+                    try {
+                        const productoActual = await productosAPI.obtenerPorId(item.id);
+                        return {
+                            id: item.id,
+                            titulo: item.titulo,
+                            cantidadSolicitada: item.quantity,
+                            stockDisponible: productoActual.stock,
+                            disponible: productoActual.stock >= item.quantity
+                        };
+                    } catch (error) {
+                        console.error(`Error al verificar producto ${item.id}:`, error);
+                        return {
+                            id: item.id,
+                            titulo: item.titulo,
+                            cantidadSolicitada: item.quantity,
+                            stockDisponible: 0,
+                            disponible: false
+                        };
+                    }
+                })
+            );
+
+            //  Identificar productos con stock insuficiente
+            const productosProblematicos = verificacionesStock.filter(v => !v.disponible);
+            
+            if (productosProblematicos.length > 0) {
+                console.error('Stock insuficiente para los siguientes productos:');
+                productosProblematicos.forEach(p => {
+                    console.error(`  - ${p.titulo}: Solicitado ${p.cantidadSolicitada}, Disponible ${p.stockDisponible}`);
+                    
+                    // Actualizar el carrito con el stock real
+                    if (p.stockDisponible > 0) {
+                        dispatch({ 
+                            type: 'UPDATE_QUANTITY', 
+                            payload: { id: p.id, quantity: p.stockDisponible } 
+                        });
+                    } else {
+                        dispatch({ type: 'REMOVE_FROM_CART', payload: p.id });
+                    }
+                });
+
+                const nombresProblematicos = productosProblematicos.map(p => 
+                    `${p.titulo} (disponible: ${p.stockDisponible}, solicitado: ${p.cantidadSolicitada})`
+                );
+
+                return { 
+                    success: false, 
+                    error: 'Stock insuficiente',
+                    productosProblematicos: nombresProblematicos
+                };
+            }
+
+            //Todo el stock está disponible, proceder con el pedido
+            console.log('Stock verificado. Todos los productos están disponibles.');
+
             const pedidoRequest: CrearPedidoRequest = {
                 usuarioEmail: user.email,
                 items: cart.items.map(item => ({
@@ -254,21 +415,32 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
                 codigoPromo: cart.promoCode?.code
             };
 
-
-            console.log(' Creando pedido:', pedidoRequest);
+            console.log('Creando pedido:', pedidoRequest);
             const pedidoCreado = await pedidosAPI.crear(pedidoRequest);
-            console.log(' Pedido creado exitosamente:', pedidoCreado);
+            console.log('Pedido creado exitosamente:', pedidoCreado);
+            
+            // PASO 4: Recargar productos para actualizar el stock en la UI
             await cargarProductos();
 
-            // Limpiar carrito después de confirmar
+            // PASO 5: Limpiar carrito después de confirmar
             clearCart();
-            return true;
+            
+            return { success: true };
         } catch (error: any) {
-            console.error(' Error al crear pedido:', error);
+            console.error('Error al crear pedido:', error);
             console.error('Detalles:', error.response?.data);
-            return false;
+            
+            // Manejar errores específicos del backend
+            const errorMessage = error.response?.data?.message || error.response?.data?.error || 'Error al procesar el pedido';
+            
+            // Si el backend indica falta de stock, actualizar el carrito
+            if (errorMessage.toLowerCase().includes('stock')) {
+                console.warn('El backend rechazó el pedido por falta de stock. Recargando productos...');
+                await cargarProductos();
+            }
+            
+            return { success: false, error: errorMessage };
         }
-    
     };
 
     return (

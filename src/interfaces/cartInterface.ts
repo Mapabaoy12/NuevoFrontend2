@@ -32,6 +32,13 @@ export type CartAction =
     | { type: 'CLEAR_CART' }
     | { type: 'LOAD_CART'; payload: CartState };
 
+// Resultado de confirmar pedido
+export interface ConfirmarPedidoResult {
+    success: boolean;
+    error?: string;
+    productosProblematicos?: string[];
+}
+
 // Tipo del contexto
 export interface CartContextType {
     cart: CartState;
@@ -41,5 +48,5 @@ export interface CartContextType {
     applyPromoCode: (code: string) => boolean;
     removePromoCode: () => void;
     clearCart: () => void;
-    confirmarPedido: () => Promise<boolean>;
+    confirmarPedido: () => Promise<ConfirmarPedidoResult>;
 }

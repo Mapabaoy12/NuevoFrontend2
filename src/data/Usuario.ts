@@ -2,7 +2,7 @@ export interface Usuario {
   nombre: string;
   email: string;
   telefono: string;
-  fechaNacimiento: string; // formato ISO
+  fechaNacimiento: string; 
   direccion: string;
   codigoPromocional?: string; // Codigo usado en el registro
   esDuocUC: boolean; // Si se registro con correo @duoc.cl o @duocuc.cl

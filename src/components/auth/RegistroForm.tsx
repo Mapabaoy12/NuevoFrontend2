@@ -4,8 +4,8 @@ import { HiMail, HiLockClosed, HiUser, HiPhone, HiCalendar, HiLocationMarker, Hi
 import { InputField } from "./InputField";
 import { TermsCheckbox } from "./TermsCheckbox";
 import { useUser } from "../../context/UserContext";
+import { useModal } from "../modals/ModalContext";
 import { calcularEdad, esDuocEmail, type Usuario } from "../../data/Usuario";
-import { AUTH_MESSAGES } from "../../constants/messages";
 
 interface RegistroFormData {
     nombre: string;
@@ -32,6 +32,7 @@ export const RegistroForm = () => {
     const [promoInfo, setPromoInfo] = useState<string>("");
     const navigate = useNavigate();
     const { register } = useUser();
+    const { showAlert } = useModal();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -44,7 +45,7 @@ export const RegistroForm = () => {
         // Mostrar informacion de promociones aplicables
         if (name === 'email') {
             if (esDuocEmail(value)) {
-                setPromoInfo("Correo Duoc UC detectado Recibiras una torta gratis en tu cumpleanios.");
+                setPromoInfo("Correo Duoc UC detectado Recibiras una torta gratis en tu cumpleaños.");
             } else {
                 setPromoInfo("");
             }
@@ -75,12 +76,20 @@ export const RegistroForm = () => {
         e.preventDefault();
         
         if (formData.password !== formData.confirmPassword) {
-            alert("Las contraseñas no coinciden");
+            showAlert(
+                "Las contraseñas no coinciden",
+                "Error de validación",
+                "error"
+            );
             return;
         }
 
         if (!validateAge(formData.fechaNacimiento)) {
-            alert("La fecha de nacimiento no es válida. La edad debe ser menor o igual a 102 años.");
+            showAlert(
+                "La fecha de nacimiento no es válida. La edad debe ser menor o igual a 102 años.",
+                "Error de validación",
+                "error"
+            );
             return;
         }
 
@@ -132,10 +141,18 @@ export const RegistroForm = () => {
                 mensaje += "\n\nTus beneficios:\n• " + beneficios.join("\n• ");
             }
             
-            alert(mensaje);
+            showAlert(
+                mensaje,
+                "¡Registro exitoso!",
+                "success"
+            );
             navigate("/account");
         } else {
-            alert("Error al crear la cuenta. El email podría estar registrado.");
+            showAlert(
+                "Error al crear la cuenta. El email podría estar registrado.",
+                "Error de registro",
+                "error"
+            );
         }
     };
 

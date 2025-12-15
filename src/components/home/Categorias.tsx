@@ -18,7 +18,7 @@ export const Categoria = () => {
                 Categorias Disponibles
             </h2>
             <p className="w-2/3 text-center text-sm md:text-base">
-                La PasteleriaMilSabores cuenta con tortas de diferentes tamanios y formas
+                La PasteleriaMilSabores cuenta con tortas de diferentes tamaños y formas
             </p>
 
             <div className="grid grid-cols-3 gap-6 mt-8 items-center md:grid-cols-6" >

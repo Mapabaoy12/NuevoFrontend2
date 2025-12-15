@@ -17,7 +17,7 @@ export interface PedidoItemResponse {
     titulo: string;
     imagen: string;
     forma: string;
-    tamanio: string;
+    tamaño: string;
     cantidad: number;
     precioUnitario: number;
     subtotal: number;

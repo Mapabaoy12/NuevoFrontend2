@@ -5,6 +5,7 @@ import { UserDiscountInfo } from "./UserDiscountInfo";
 import { useUser } from "../../context/UserContext";
 import { usePedidos } from "../../context/PedidosContext";
 import { useCart } from "../../context/CartContext";
+import { useModal } from "../modals/ModalContext";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { FEATURE_MESSAGES } from "../../constants/messages";
@@ -18,7 +19,8 @@ interface CartSummaryProps {
 export const CartSummary = ({ cart, onApplyPromoCode, onRemovePromoCode }: CartSummaryProps) => {
     const { user, isAuthenticated } = useUser();
     const { cargarPedidosUsuario } = usePedidos();
-    const { clearCart, confirmarPedido } = useCart();
+    const { confirmarPedido } = useCart();
+    const { showAlert } = useModal();
     const navigate = useNavigate();
     const [isProcessing, setIsProcessing] = useState(false);
     
@@ -31,42 +33,73 @@ export const CartSummary = ({ cart, onApplyPromoCode, onRemovePromoCode }: CartS
 
     // Total con descuentos de usuario y codigo promocional
     const totalConDescuentos = cart.total - userDiscount;
-
     const handleProcederPago = async () => {
         // Verificar que el usuario esté logueado
         if (!isAuthenticated || !user) {
-            alert("Debes iniciar sesión para realizar una compra");
+            showAlert(
+                "Debes iniciar sesión para realizar una compra",
+                "Autenticación requerida",
+                "info"
+            );
             navigate("/login");
             return;
         }
 
         // Verificar que haya items en el carrito
         if (cart.items.length === 0) {
-            alert("Tu carrito está vacío");
+            showAlert(
+                "Tu carrito está vacío",
+                "Carrito vacío",
+                "info"
+            );
             return;
         }
 
         setIsProcessing(true);
 
         try {
-            // Crear el pedido en el backend
-            const success = await confirmarPedido();
+            // Crear el pedido en el backend con validación de stock
+            const resultado = await confirmarPedido();
 
-            if (success) {
+            if (resultado.success) {
                 // Recargar pedidos del usuario
                 await cargarPedidosUsuario();
 
                 // Mostrar mensaje de éxito
-                alert(" Compra realizada exitosamente!\n\nPuedes ver tu pedido en tu perfil.");
+                showAlert(
+                    "Compra realizada exitosamente!\n\nPuedes ver tu pedido en tu perfil.",
+                    "¡Éxito!",
+                    "success"
+                );
 
                 // Redirigir a la página de cuenta
                 navigate("/account");
             } else {
-                alert(" Error al procesar la compra. Por favor, intenta nuevamente.");
+                // Manejar diferentes tipos de error
+                if (resultado.error === 'Stock insuficiente' && resultado.productosProblematicos) {
+                    // Mostrar error específico de stock
+                    const productosLista = resultado.productosProblematicos.join('\n');
+                    showAlert(
+                        `Los siguientes productos no tienen stock suficiente:\n\n${productosLista}\n\nSe ha actualizado tu carrito con las cantidades disponibles.`,
+                        "Stock insuficiente",
+                        "error"
+                    );
+                } else {
+                    // Otros errores
+                    showAlert(
+                        resultado.error || "Error al procesar la compra. Por favor, intenta nuevamente.",
+                        "Error",
+                        "error"
+                    );
+                }
             }
         } catch (error) {
             console.error('Error al procesar pago:', error);
-            alert(" Error al procesar la compra. Por favor, intenta nuevamente.");
+            showAlert(
+                "Error inesperado al procesar la compra. Por favor, intenta nuevamente.",
+                "Error",
+                "error"
+            );
         } finally {
             setIsProcessing(false);
         }

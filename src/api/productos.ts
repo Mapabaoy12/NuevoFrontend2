@@ -5,7 +5,7 @@ export interface ProductoResponse {
     titulo: string;
     imagen: string;
     forma: string;
-    tamanio: string;
+    tamanio: string; 
     precio: number;
     descripcion: string;
     stock: number;
@@ -15,7 +15,7 @@ export interface CrearProductoRequest {
     titulo: string;
     imagen: string;
     forma: string;
-    tamanio: string;
+    tamanio: string; 
     precio: number;
     descripcion: string;
     stock?: number;
